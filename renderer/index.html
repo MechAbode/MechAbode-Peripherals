@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-language="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none';">
+  <meta name="color-scheme" content="light dark">
+  <title>MechAbode Peripherals</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="../assets/vendor/qrcode-generator.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="window-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+        <div><strong>MechAbode Peripherals</strong><small data-i18n="subtitle">Controller and phone input</small></div>
+      </div>
+      <div class="top-actions">
+        <span id="global-state" class="state-chip"><i></i><span data-i18n="idle">Ready</span></span>
+        <button id="language-toggle" class="text-button" type="button" aria-label="Switch language">中文</button>
+      </div>
+    </header>
+    <main class="layout">
+      <section class="welcome-row">
+        <div><p class="eyebrow" data-i18n="eyebrow">INPUT DEVICES</p><h1 data-i18n="title">Control your desktop naturally</h1><p class="welcome-copy" data-i18n="intro">Use an XInput controller as a desktop mouse, or turn your phone into a touchpad over Wi-Fi or USB.</p></div>
+        <span class="version-tag">1.0.0</span>
+      </section>
+      <nav class="tabs" role="tablist" aria-label="Peripheral modules">
+        <button class="tab active" id="tab-gamepad" data-tab="gamepad" role="tab" aria-selected="true"><span class="tab-icon">⌖</span><span data-i18n="controllerTab">Xbox controller</span></button>
+        <button class="tab" id="tab-phone" data-tab="phone" role="tab" aria-selected="false"><span class="tab-icon">▣</span><span data-i18n="phoneTab">Phone mouse</span></button>
+      </nav>
+
+      <section id="panel-gamepad" class="module-panel active" role="tabpanel" aria-labelledby="tab-gamepad">
+        <div class="status-banner" id="gamepad-banner"><span class="status-dot"></span><div><strong id="gamepad-title" data-i18n="controllerNotStarted">Controller monitoring is off</strong><small id="gamepad-detail" data-i18n="controllerStartHint">Start monitoring to detect a connected controller.</small></div><button id="gamepad-start" class="button secondary" data-i18n="startMonitoring">Start monitoring</button></div>
+        <div class="gamepad-grid">
+          <article class="card controller-card">
+            <div class="card-head"><div><p class="eyebrow" data-i18n="liveInput">LIVE INPUT</p><h2 data-i18n="controllerStatus">Controller status</h2></div><label class="slot-select"><span data-i18n="controllerSlot">Controller</span><select id="gamepad-slot"><option value="0">1</option><option value="1">2</option><option value="2">3</option><option value="3">4</option></select></label></div>
+            <div class="controller-visual" aria-hidden="true"><div class="controller-body"><div class="shoulder left"></div><div class="shoulder right"></div><div class="stick left" id="stick-left"><i></i></div><div class="dpad"><i>↑</i><i>←</i><i>•</i><i>→</i><i>↓</i></div><div class="stick right" id="stick-right"><i></i></div><div class="face-buttons"><b data-button="Y">Y</b><b data-button="X">X</b><b data-button="B">B</b><b data-button="A">A</b></div><div class="center-buttons"><b data-button="BACK">View</b><b data-button="START">Menu</b></div></div></div>
+            <div class="axis-readout"><span><b data-i18n="leftStick">Left stick</b><small id="left-axis">X 0.00 · Y 0.00</small></span><span><b data-i18n="rightStick">Right stick</b><small id="right-axis">X 0.00 · Y 0.00</small></span><span><b data-i18n="triggers">Triggers</b><small id="trigger-values">LT 0 · RT 0</small></span></div>
+            <div class="drift-row"><button id="drift-test" class="button small" data-i18n="drift">Test for stick drift</button><small id="drift-status"></small></div>
+          </article>
+          <article class="card control-card">
+            <div class="card-head"><div><p class="eyebrow" data-i18n="desktopMapping">DESKTOP MAPPING</p><h2 data-i18n="controlMode">Control mode</h2></div><span id="mapping-state" class="mini-state" data-i18n="mappingOff">Off</span></div>
+            <p class="muted" data-i18n="mappingSafety">Desktop control stays off until you turn it on.</p>
+            <label class="switch-row"><span><b data-i18n="autoEnable">Enable when a controller connects</b><small data-i18n="autoEnableHint">Optional. The setting is saved on this computer.</small></span><input id="auto-enable" type="checkbox"></label>
+            <button id="mapping-toggle" class="button primary wide" type="button" data-i18n="enableControl">Enable desktop control</button>
+            <p class="fine-print" id="hotkey-note" data-i18n="hotkeyHint">F8 toggles desktop control when monitoring is active.</p>
+            <div class="profile-row"><label><span data-i18n="profile">Profile</span><select id="profile-select"></select></label><div class="profile-actions"><button class="button small" id="profile-save" data-i18n="save">Save</button><button class="button small" id="profile-save-as" data-i18n="saveAs">Save as</button><button class="button small" id="profile-import" data-i18n="import">Import</button><button class="button small" id="profile-export" data-i18n="export">Export</button><button class="button small danger-text" id="profile-delete" data-i18n="delete">Delete</button></div></div>
+          </article>
+        </div>
+        <div class="settings-grid">
+          <article class="card settings-card"><div class="card-head"><div><p class="eyebrow" data-i18n="responseTuning">RESPONSE TUNING</p><h2 data-i18n="stickSettings">Stick settings</h2></div></div>
+            <div class="fields-grid">
+              <label><span data-i18n="leftMode">Left stick</span><select data-setting="left_mode"><option value="mouse" data-i18n="pointer">Pointer</option><option value="scroll" data-i18n="scroll">Scroll</option><option value="keys" data-i18n="directionKeys">Arrow keys</option><option value="off" data-i18n="off">Off</option></select></label>
+              <label><span data-i18n="rightMode">Right stick</span><select data-setting="right_mode"><option value="mouse" data-i18n="pointer">Pointer</option><option value="scroll" data-i18n="scroll">Scroll</option><option value="keys" data-i18n="directionKeys">Arrow keys</option><option value="off" data-i18n="off">Off</option></select></label>
+              <label><span data-i18n="keyboardLayout">Keyboard layout</span><select data-setting="keyboard_layout"><option value="ansi104">ANSI 104</option><option value="ansi87">ANSI 87 TKL</option></select></label>
+              <label><span><span data-i18n="pointerSpeed">Pointer speed</span> <b id="sensitivity-value">900</b></span><select data-setting="sensitivity"><option value="300">300 px/s</option><option value="600">600 px/s</option><option value="900">900 px/s</option><option value="1200">1200 px/s</option><option value="1800">1800 px/s</option></select></label>
+              <label class="range-field"><span><span data-i18n="scrollSpeed">Scroll speed</span> <b id="scroll-value">5.0</b></span><input data-setting="scroll_sensitivity" type="range" min="1" max="20" step=".5"></label>
+              <label class="range-field"><span><span data-i18n="deadzone">Dead zone</span> <b id="deadzone-value">16%</b></span><input data-setting="deadzone" type="range" min=".02" max=".45" step=".01"></label>
+              <label class="range-field"><span><span data-i18n="responseCurve">Response curve</span> <b id="curve-value">1.35</b></span><input data-setting="curve" type="range" min=".6" max="2.5" step=".05"></label>
+              <label><span data-i18n="triggerThreshold">Trigger threshold</span><input data-setting="trigger_threshold" type="number" min="32" max="240"></label>
+            </div><label class="check-row"><input data-setting="invert_y" type="checkbox"><span data-i18n="invertY">Invert pointer Y axis</span></label>
+          </article>
+          <article class="card binding-card"><div class="card-head"><div><p class="eyebrow" data-i18n="bindingEditor">BINDING EDITOR</p><h2 data-i18n="buttonMappings">Button mappings</h2></div><button id="binding-save" class="button small" data-i18n="save">Save</button></div><p class="muted" data-i18n="bindingHint">Choose an action for each button. Hold controls to keep mapped keys or mouse buttons pressed.</p><div id="binding-list" class="binding-list"></div></article>
+          <article class="card rumble-card"><div class="card-head"><div><p class="eyebrow" data-i18n="haptics">HAPTIC FEEDBACK</p><h2 data-i18n="vibrationTest">Vibration test</h2></div></div><div class="rumble-controls"><label><span data-i18n="leftMotor">Left motor</span><input id="rumble-left" type="range" min="0" max="100" value="60"></label><label><span data-i18n="rightMotor">Right motor</span><input id="rumble-right" type="range" min="0" max="100" value="60"></label></div><div class="rumble-actions"><button class="button small" data-rumble="left" data-i18n="leftPulse">Left pulse</button><button class="button small" data-rumble="right" data-i18n="rightPulse">Right pulse</button><button class="button small" data-rumble="both" data-i18n="bothPulse">Both pulse</button><button class="button small danger-text" data-rumble="stop" data-i18n="stop">Stop</button></div><p id="rumble-status" class="fine-print" data-i18n="rumbleReady">Ready</p></article>
+        </div>
+      </section>
+
+      <section id="panel-phone" class="module-panel" role="tabpanel" aria-labelledby="tab-phone">
+        <div class="phone-layout">
+          <article class="card phone-main"><div class="card-head"><div><p class="eyebrow" data-i18n="phoneControl">PHONE CONTROL</p><h2 data-i18n="phoneMouseTitle">Phone touchpad</h2><p class="muted" data-i18n="phoneIntro">Use a phone browser as a touchpad, mouse, and keyboard for this PC.</p></div><span id="phone-led" class="large-led"></span></div>
+            <div class="phone-status"><strong id="phone-state-title" data-i18n="phoneOff">Phone control is off</strong><small id="phone-state-detail" data-i18n="phoneOffHint">Enable it only while you want to control the desktop.</small></div>
+            <button id="phone-toggle" class="button primary wide" data-i18n="enablePhone">Enable phone mouse</button>
+            <div class="phone-url"><label><span data-i18n="phoneAddress">Phone address</span><input id="phone-url" readonly placeholder="—"></label><button id="phone-copy" class="button secondary" data-i18n="copyAddress">Copy address</button></div>
+            <div class="pair-card"><div class="pair-code"><small data-i18n="pairCode">Pairing code</small><strong id="pair-code">------</strong><span><span data-i18n="pairedDevices">Paired devices</span> <b id="paired-count">0</b></span></div><div class="qr-frame" id="phone-qr"><span data-i18n="qrHint">A QR code appears when phone control is enabled.</span></div><div class="pair-actions"><button id="pair-refresh" class="button small" data-i18n="refreshCode">Refresh code</button><button id="pair-reset" class="button small danger-text" data-i18n="resetPairing">Reset pairing</button></div></div>
+            <div class="usb-actions"><button id="usb-open" class="button secondary" data-i18n="openUsb">Open on connected Android device</button><small data-i18n="usbHint">Requires USB debugging and an authorized Android device.</small></div>
+            <p id="phone-message" class="inline-message" role="status"></p>
+          </article>
+          <aside class="card phone-guide"><p class="eyebrow" data-i18n="phoneGuide">QUICK GUIDE</p><h2 data-i18n="phoneGestures">Phone gestures</h2><ul><li><b data-i18n="oneFinger">One finger</b><span data-i18n="oneFingerHint">Move the desktop pointer</span></li><li><b data-i18n="twoFingers">Two fingers</b><span data-i18n="twoFingerHint">Scroll vertically</span></li><li><b data-i18n="mouseButtons">Mouse buttons</b><span data-i18n="mouseButtonsHint">Left, middle, and right click</span></li><li><b data-i18n="keyboard">Keyboard</b><span data-i18n="keyboardHint">Arrow keys, page keys, and text input</span></li><li><b data-i18n="shortcuts">Shortcuts</b><span data-i18n="shortcutsHint">Copy, paste, select all, undo, and show desktop</span></li></ul><div class="security-note"><b data-i18n="security">Local network access</b><p data-i18n="securityHint">A short-lived pairing code authorizes a phone. The control page is served only while phone mouse is enabled. Keep the code private and stop control when finished.</p></div><button id="open-phone-page" class="button secondary wide" data-i18n="openBrowser">Open phone page in this browser</button></aside>
+        </div>
+      </section>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <dialog id="name-dialog" class="name-dialog"><form method="dialog"><h2 id="name-dialog-title"></h2><input id="name-dialog-input" maxlength="64" autocomplete="off"><div><button value="cancel" class="button secondary" data-i18n="cancel">Cancel</button><button id="name-dialog-accept" value="ok" class="button primary" data-i18n="save">Save</button></div></form></dialog>
+      <footer class="footer"><span data-i18n="footerText">MechAbode Peripherals · Windows desktop input tools</span><span id="activity-text"></span></footer>
+    </main>
+  </div>
+</body>
+</html>

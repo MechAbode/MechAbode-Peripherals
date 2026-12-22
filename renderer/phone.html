@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#102030">
+  <meta name="referrer" content="no-referrer">
+  <title>MechAbode Peripherals · Phone Mouse</title>
+  <link rel="stylesheet" href="/phone.css">
+  <script defer src="/phone.js"></script>
+</head>
+<body>
+  <main class="phone-app">
+    <header class="phone-header"><div class="mark">MP</div><div><strong>MechAbode Peripherals</strong><small>Phone Mouse · 美科博得外设</small></div><button id="lang" class="lang-button">中文</button></header>
+    <section id="pair-panel" class="panel pair-panel"><div class="eyebrow" data-en="SECURE PAIRING" data-zh="安全配对">SECURE PAIRING</div><h1 data-en="Connect to your PC" data-zh="连接电脑">Connect to your PC</h1><p data-en="Enter the short-lived code shown in the desktop app. Your browser is paired on this phone for future sessions." data-zh="输入电脑端显示的短时配对码。浏览器会保留此手机的配对信息，方便下次连接。">Enter the short-lived code shown in the desktop app. Your browser is paired on this phone for future sessions.</p><label><span data-en="Pairing code" data-zh="配对码">Pairing code</span><input id="pair-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label><button id="pair-button" class="primary" data-en="Connect" data-zh="连接">Connect</button><p id="pair-message" class="message" role="status"></p></section>
+    <section id="control-panel" class="control-panel" hidden>
+      <div class="connection"><i></i><span id="connected-label" data-en="Connected to this PC" data-zh="已连接到电脑">Connected to this PC</span><button id="forget" data-en="Disconnect" data-zh="断开">Disconnect</button></div>
+      <div id="touchpad" class="touchpad" aria-label="Touchpad"><div class="touchpad-label"><span data-en="Touch to move pointer" data-zh="触摸并移动指针">Touch to move pointer</span><small data-en="Two fingers scroll" data-zh="双指滑动滚动">Two fingers scroll</small></div><div class="touch-cursor">⌖</div></div>
+      <div class="mouse-row"><button data-click="left" data-count="1"><b>●</b><span data-en="Left" data-zh="左键">Left</span></button><button data-click="middle" data-count="1"><b>◎</b><span data-en="Middle" data-zh="中键">Middle</span></button><button data-click="right" data-count="1"><b>◉</b><span data-en="Right" data-zh="右键">Right</span></button><button data-click="left" data-count="2"><b>2×</b><span data-en="Double" data-zh="双击">Double</span></button></div>
+      <div class="tool-grid"><button data-shortcut="copy">Ctrl+C</button><button data-shortcut="paste">Ctrl+V</button><button data-shortcut="select_all">Ctrl+A</button><button data-shortcut="undo">Ctrl+Z</button><button data-shortcut="show_desktop" data-en="Show desktop" data-zh="显示桌面">Show desktop</button><button id="keyboard-toggle" data-en="Text input" data-zh="文字输入">Text input</button></div>
+      <section id="text-panel" class="text-panel" hidden><input id="text-value" type="text" maxlength="1000" autocomplete="off" placeholder="Type or use your phone keyboard voice input"><label><input id="submit-enter" type="checkbox"><span data-en="Press Enter after sending" data-zh="发送后按 Enter">Press Enter after sending</span></label><button id="send-text" class="primary" data-en="Send text" data-zh="发送文字">Send text</button></section>
+      <section class="keys-panel"><div class="vertical-keys"><button data-key="page_up" data-en="Page up" data-zh="上翻页">Page up</button><button data-key="page_down" data-en="Page down" data-zh="下翻页">Page down</button></div><div class="arrow-keys"><button data-key="up">↑</button><div><button data-key="left">←</button><button data-key="down">↓</button><button data-key="right">→</button></div></div></section>
+      <p class="phone-note" data-en="Keep the desktop app open. Phone controls work only while the service is enabled." data-zh="请保持电脑端应用运行。只有电脑端启用服务时，手机控制才会生效。">Keep the desktop app open. Phone controls work only while the service is enabled.</p>
+      <p id="control-message" class="message" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+PyInstaller==4.10
+pyinstaller-hooks-contrib==2026.11
+qrcode==7.4.2
+setuptools==56.0.0
+altgraph==0.17.5
+colorama==0.4.6
+importlib_metadata==8.5.0
+packaging==26.2
+pefile==2024.8.26
+pypng==0.20220715.0
+pywin32-ctypes==0.2.3
+typing_extensions==4.13.2
+zipp==3.20.2

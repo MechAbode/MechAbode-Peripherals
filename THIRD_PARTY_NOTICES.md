@@ -18,4 +18,8 @@ Electron is distributed under its upstream license. A portable package contains 
 
 ## Python
 
-The portable package uses the official CPython embeddable distribution. Python's license and notices are supplied in the downloaded runtime archive. See <https://docs.python.org/3/license.html>.
+The Electron portable package uses the official CPython embeddable distribution. The Python GUI edition is frozen with CPython 3.8.10. CPython licensing terms are available at <https://docs.python.org/3/license.html> and the redistributable package includes the Python license text.
+
+## Python GUI dependencies
+
+The Python GUI edition uses PyInstaller 4.10 and the Python `qrcode` package 7.4.2. Their license texts, along with notices for packaged Python build dependencies, are included in the portable archive under `THIRD_PARTY_LICENSES/`. PyInstaller is distributed under its GPL license with an exception for applications built by PyInstaller. The Python `qrcode` package is MIT-licensed.

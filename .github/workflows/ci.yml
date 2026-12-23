@@ -18,3 +18,24 @@ jobs:
           python-version: "3.13"
       - run: npm run check
       - run: python -m unittest discover -s tests -v
+
+  python-gui-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8.10"
+      - name: Build Python GUI portable package
+        shell: pwsh
+        run: |
+          $env:MECHABODE_PYTHON38 = (Get-Command python).Source
+          npm run build:python-gui
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MechAbode-Peripherals-Python-win-x64
+          path: release/MechAbode-Peripherals-1.1.0-python-win-x64-portable.zip
+          if-no-files-found: error

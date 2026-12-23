@@ -39,6 +39,12 @@ npm run build:portable
 
 脚本会把 Electron、Python 官方嵌入式运行时、应用源码和 ADB 放入 `release/MechAbode-Peripherals-win-x64/`，并创建 ZIP。解压后直接运行，不需要安装程序。构建缓存没有 Python 时，脚本会从 python.org 下载。
 
+## Python GUI 预览版
+
+项目还提供一个独立的 Tkinter 桌面版，可从[Python GUI 版本说明](docs/PYTHON_GUI_EDITION.zh-CN.md)了解功能、兼容范围和构建方式。它复用现有 Python 服务，与 Electron 版共享本机用户配置。
+
+此预览使用 Python 3.8.10，目标为 Windows 8，Windows 7 尚未进行实体设备测试。XP 和 Vista 不支持。Python 3.8.10 已停止安全更新。
+
 ## 手机连接
 
 1. 在电脑端打开“手机鼠标”，启用服务。

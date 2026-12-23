@@ -39,6 +39,12 @@ npm run build:portable
 
 The script stages Electron, an official Python embeddable runtime, the application source, and ADB into `release/MechAbode-Peripherals-win-x64/`, then creates a ZIP. The app can be run from the extracted folder and does not need an installer. The build script downloads Python from python.org when its local build cache is empty.
 
+## Python GUI preview
+
+The repository also includes an independent Tkinter desktop edition. See [Python GUI Edition](docs/PYTHON_GUI_EDITION.en.md) for features, compatibility, and build instructions. It reuses the existing Python services and shares local user data with the Electron edition.
+
+This preview uses Python 3.8.10 and targets Windows 8. Windows 7 has not been tested on a physical device. XP and Vista are unsupported. Python 3.8.10 no longer receives security updates.
+
 ## Phone connection
 
 1. Open **Phone mouse** in the desktop app and enable the service.

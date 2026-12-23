@@ -1,7 +1,7 @@
 {
   "name": "mechabode-peripherals",
   "productName": "MechAbode Peripherals",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Bilingual Xbox controller and phone mouse companion for Windows",
   "main": "main.js",
   "author": "MechAbode",
@@ -10,7 +10,9 @@
     "start": "electron .",
     "check": "node --check main.js && node --check preload.js && node --check renderer/app.js && node --check renderer/phone.js",
     "test:python": "python -m unittest discover -s tests -v",
-    "build:portable": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-portable.ps1"
+    "build:portable": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-portable.ps1",
+    "build:python-gui": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-python-gui.ps1",
+    "start:python-gui": "python python_gui/app.py"
   },
   "devDependencies": {
     "electron": "45.3.2"
